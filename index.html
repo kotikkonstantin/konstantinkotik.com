@@ -394,11 +394,12 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
   </div>
   <form id="request" method="post" action="https://www.leogpt.ru/kotik-booking">
     <label>Как к вам обращаться?<input name="name" autocomplete="name" required maxlength="80"></label>
-    <label>Электронная почта для связи<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label>Почта для связи и чека<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
     <label>Что хотите обсудить?<textarea name="topic" rows="3" maxlength="1000" required></textarea></label>
     <details><summary>Как используются данные</summary>
     Константин Котик сохранит имя, почту и тему на сервере в России для организации консультации. Почта передаётся в ЮKassa вместе с данными платежа. По завершённым заявкам данные хранятся 90 дней. Не указывайте пароли или конфиденциальные данные. Чтобы отозвать согласие, напишите на kotikkonstantin@yandex.ru.</details>
     <label class="consent"><input type="checkbox" name="consent" required>Согласен на обработку данных для записи и оплаты консультации.</label>
+    <small>Если время не подойдёт или вы отмените встречу до её начала, я верну 9 999 ₽ полностью. Оплачивая, вы принимаете <a href="/offer/" target="_blank" rel="noopener">условия оферты</a>.</small>
     <div role="alert"></div>
     <button disabled class="btn primary">Оплатить 9 999 ₽</button>
     <noscript>Please enable JavaScript / Включите JavaScript или напишите на почту.</noscript>
@@ -523,6 +524,7 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
 
 <footer>
   <span>© 2026 Konstantin Kotik</span>
+  <a href="/offer/">Оферта и реквизиты ИП</a>
   <span>Работаю удалённо</span>
 </footer>
 </div>
