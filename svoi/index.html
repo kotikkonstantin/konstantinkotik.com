@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3934">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; img-src data: https://*.google-analytics.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Пять новогодних ребусов от Константина Котика. Играйте вместе за одним столом и придумайте свои загадки с помощью ИИ.">
+<meta property="og:title" content="Свои поймут · AI да Котик">
+<meta property="og:description" content="Три эмодзи. Одна история. Кто первый вспомнит?">
+<title>Свои поймут · Новогодняя игра от Константина Котика</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#123b35;--gold:#ffda84;--pap:#fff9e9;--berry:#aa3228;--pine:#0c3934;--light:#cee2cd}
+html{background:#092e29}body{font:17px/1.39 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{margin:auto;max-width:515px;padding:14px 10px 32px}
+a{color:inherit;text-underline-offset:3px}button,textarea{color:inherit;font:inherit}button{cursor:pointer;border:none;padding:14px 15px;background:var(--pine);color:white;font-weight:650;line-height:1.2;border-radius:15px;min-height:50px}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #e78a44;outline-offset:3px}
+button.secondary{color:inherit;background:transparent;box-shadow:0 0 0 1.3px currentColor inset}button.back{padding:7px 0;min-height:30px;font-size:14px;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px}button:hover{filter:brightness(1.09)}button:disabled{opacity:.5}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.042em;line-height:1.035;text-wrap:balance}h1{font-size:clamp(52px,15vw,78px);margin:12px 0 13px}h2{font-size:clamp(33px,8vw,43px);margin:14px 0 16px}h3{font-size:19px;line-height:1.2;letter-spacing:-.02em}p{margin:7px 0 12px;text-wrap:pretty}p:last-child{margin-bottom:0}
+.sheet{position:relative;display:flex;flex-direction:column;padding:23px 26px 22px;min-height:640px;background:var(--pap);border-radius:25px;overflow:hidden}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-weight:750;font-size:18px;letter-spacing:-.04em;position:relative;z-index:1}header span:last-child,footer,.mini{font-size:13px;line-height:1.35;letter-spacing:0;font-weight:500}
+footer{padding-top:15px;margin-top:auto}footer span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;letter-spacing:.13em;font-weight:750;text-transform:uppercase;color:var(--berry)}
+.dark{background:var(--pine);color:var(--pap);border:1px solid #2a5b4e}.dark .tag,.dark em{color:var(--gold)}.dark button:not(.back,.secondary){background:var(--gold);color:var(--ink)}em{font-family:Georgia,serif;color:var(--berry)}
+.hero{position:relative;margin-top:29px}.hero .tag{margin-bottom:11px}.hero h1{z-index:2;position:relative;pointer-events:none;width:max-content;max-width:100%}.hero h1 em{display:block}.hero p{font-size:19px;line-height:1.27;max-width:67%;position:relative}.art{position:absolute;right:-18px;width:39%;top:10px;transform:rotate(5deg)}
+.how{list-style:none;margin:15px 0 18px;padding:0;counter-reset:item}.how li{position:relative;padding:11px 0 11px 39px;border-top:1px solid #c4d9ce42;line-height:1.3;counter-increment:item}.how li:before{position:absolute;content:counter(item);width:25px;height:25px;line-height:24px;text-align:center;border:1px solid #ebcf87;border-radius:50%;color:var(--gold);font:italic 20px Georgia;left:0}
+.ctas{display:grid;gap:10px;margin-top:14px}.ctas.split{grid-template-columns:1fr 1fr}.ctas button{width:100%}
+.bunting{display:block;width:calc(100% + 56px);margin:7px -28px 3px;height:87px}
+.card .tag{text-align:center;margin:14px 0 4px}.emoji{text-align:center;font:clamp(50px,14vw,72px)/1.35 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:.035em;overflow-wrap:anywhere;margin:17px 0}.card h2{text-align:center;font-size:clamp(29px,7.5vw,39px);line-height:1.11;margin:8px auto 14px;overflow-wrap:anywhere}.card .answer{padding:16px 17px;border-radius:16px;margin-top:14px;background:#f6ebd0;overflow-wrap:anywhere}.card .answer .tag{text-align:left;margin:0 0 7px}.card .answer p{margin:0 0 7px}.card .answer p:last-child{margin:0}
+.card .next{margin:auto 0 8px;padding-top:18px}.card footer{margin-top:0;border-top:1px solid #133b352b}.card .mark{font:italic 20px Georgia;text-align:center;color:var(--berry);margin-top:16px}
+.blurb{padding-top:20px}.blurb b{color:var(--berry)}.dark .blurb b{color:var(--gold)}
+.help{margin:14px 0;border-left:2px solid #c5a15d;padding:0 0 0 13px;font-size:16px}
+.prompt{white-space:pre-wrap;padding:17px;border-radius:15px;border:1px solid #b5c6b9;margin:12px 0;background:#f2efdb;color:#0e332f;user-select:all;font-size:16px;line-height:1.35}
+textarea{display:block;width:100%;background:#fffefa;border:1px solid #8f9e8d;border-radius:14px;padding:12px;font-size:16px;min-height:135px;resize:vertical;margin:8px 0 0}
+details{padding-top:16px;margin-top:12px;border-top:1px solid #90ab9a}summary{cursor:pointer;font-weight:650}label{font-weight:650;display:block;margin-top:12px}.msg{color:var(--berry);font-weight:550;margin-top:7px;font-size:15px}.msg:empty{display:none}.dark .msg{color:var(--gold)}
+.ans{display:grid;grid-template-columns:42px 1fr;border-top:1px solid #b8c8b4;padding:12px 0;align-items:start}.ans i{font:italic 24px Georgia,serif;color:var(--berry)}.ans small{display:block;margin:4px 0 0;font-size:15px;line-height:1.3;color:#4f675e}.ans p{margin:0;line-height:1.28}.inside{margin-top:26px}.print{display:none}
+@media(max-width:390px){main{padding:0}.sheet{padding:20px;border-radius:0;min-height:100svh}.art{right:-16px}.hero p{font-size:17px}.ctas.split{grid-template-columns:1fr}.hero h1{font-size:15vw}.bunting{height:72px}.card .tag{margin-top:8px}.card .emoji{margin:11px 0}}
+@media(min-width:391px){.sheet{min-height:min(740px,calc(100svh - 34px))}}
+@page{size:450px 684px;margin:0}
+@media print{html,body{background:white}main{width:450px;max-width:none;margin:0;padding:0}.screen{display:none!important}.print{display:block}.sheet{width:450px;height:684px;min-height:0;border-radius:0;padding:26px 30px;break-after:page;border:0}.sheet:last-child{break-after:auto}.hero{margin-top:31px}.hero h1{font-size:69px}.hero p{max-width:65%}.art{width:38%;right:-16px;top:16px}.how{margin:20px 0 12px}.how li{padding-block:11px}.how li:last-child{border-bottom:1px solid #c4d9ce42}.card h2{font-size:37px}.card .tag{margin-top:16px}.card .answer{margin-top:auto;margin-bottom:9px}.card .emoji{font-size:70px;margin:14px 0}.ans{padding:13px 0}.prompt{font-size:16px;line-height:1.29;margin:6px 0;padding:14px} .dark .emoji{font-size:58px;margin:9px 0}.dark .help{margin:7px 0}.blurb{padding-top:24px}.help{margin:12px 0}h2{font-size:40px}.inside{margin-top:29px}.card footer{margin-top:11px}.mini{font-size:14px}}
+#prefs{max-width:495px;margin:0 auto;padding:0 15px 15px;color:#fdf8e9;font-size:14px}
+#prefs button{background:transparent;color:inherit;font-size:14px;min-height:38px;padding:7px 12px;border:1px solid #92b2a7;border-radius:10px}
+#prefs .row{justify-content:flex-start;flex-wrap:wrap}
+#prefs #reset{border:0;font-weight:400;text-decoration:underline}
+#prefs p{margin:0 0 8px}
+body:has(#ask:not([hidden])) main{padding-bottom:12px}
+body:has(#ask:not([hidden])) .sheet{min-height:min(655px,calc(100svh - 166px))}
+@media(max-width:390px){#prefs{padding-top:13px}}
+@media print{#prefs{display:none}}
+</style>
+<main id="app"></main>
+<aside id="prefs" aria-label="Аналитика">
+<div id="ask"><p>Поможете улучшить игру? С вашего разрешения Google Analytics использует cookie и считает действия в игре. Текст историй не передаём.</p>
+<div class="row"><button id="yes">Разрешить</button><button id="no">Играть без аналитики</button></div></div>
+<button id="reset" hidden>Настройки аналитики</button>
+</aside>
+<script>
+const $=s=>document.querySelector(s);
+const counter='G-JLSK7BHN90',key='kk-svoi-stats-v1';
+let granted=false, custom=false, loaded=false, pending=[];
+const url=new URL(location.href);
+const campaign='family_tokens_01';
+const source=['instagram','tiktok','threads','youtube','rutube','vk','dzen','telegram'].find(s=>s===url.searchParams.get('utm_source'))||'direct';
+const medium=['dm','telegram_bot'].find(s=>s===url.searchParams.get('utm_medium'))||'none';
+const safeLocation='https://konstantinkotik.com/svoi/'+(source==='direct'?'':'?utm_source='+source+'&utm_medium='+medium+'&utm_campaign='+campaign);
+if(location.search||location.hash){
+  history.replaceState(null,'','/svoi/'+(location.hash==='#reel'?'#reel':''));
+}
+function gtag(){window.dataLayer.push(arguments)}
+function metric(name){
+  const values={svoi_source:source,svoi_channel:medium,svoi_mode:custom?'custom':'ready',page_location:safeLocation,page_referrer:''};
+  if(granted)gtag('event',name,values);
+  else if(!$('#ask').hidden&&pending.length<25)pending.push([name,values]);
+}
+function pick(choice){
+  granted=choice==='yes';
+  window['ga-disable-'+counter]=!granted;
+  $('#ask').hidden=choice==='yes'||choice==='no';
+  $('#reset').hidden=!$('#ask').hidden;
+  if(!granted){pending=[];return}
+  if(!loaded){
+    window.dataLayer=window.dataLayer||[];
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js',new Date());
+    gtag('config',counter,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:safeLocation,page_referrer:'',cookie_path:'/svoi/',cookie_domain:'none',cookie_prefix:'kk_svoi',cookie_expires:2592000});
+    const script=document.createElement('script');
+    script.async=true;
+    script.src='https://www.googletagmanager.com/gtag/js?id='+counter;
+    document.head.append(script);
+    loaded=true;
+    gtag('event','page_view',{page_location:safeLocation,page_referrer:''});
+  }
+  for(const [name,values] of pending)gtag('event',name,values);
+  pending=[];
+}
+function save(choice){
+  try{localStorage.setItem(key,choice)}catch{}
+  pick(choice);
+  if(choice==='no'){
+    for(const c of document.cookie.split(';')){
+      const name=c.trim().split('=')[0];
+      if(name.startsWith('kk_svoi')) document.cookie=name+'=; Path=/svoi/; Max-Age=0; Secure';
+    }
+  }
+}
+function readConsent(){
+  let v='';
+  try{v=localStorage.getItem(key)||''}catch{}
+  pick(v);
+  $('#yes').onclick=()=>save('yes');
+  $('#no').onclick=()=>save('no');
+  $('#reset').onclick=()=>{pick('');$('#ask').scrollIntoView({block:'nearest'})};
+}
+
+const deck=[
+['📱 🔦 🛋️','Что искали под диваном всей семьёй?','Один из нас светил под диван тем, что мы искали.','Телефон. Его хозяин включил на нём фонарик и полез под диван.','А вы что искали, уже держа в руке?'],
+['🥕 🥗 ⛄','Почему снеговик остался без носа?','На кухне как раз нарезали оливье.','Последняя морковка ушла в салат.','Чем бы вы заменили морковку?'],
+['🎄 🐈 🙃','Где теперь стоит ёлка, если кот уронил её трижды?','Слово «стоит» тут лишнее.','Она висит на потолке. Макушкой вниз.','Какой у вашего кота рекорд?'],
+['🎁 🧳 🏖️','Почему подарок нашли только в июле?','Подсказку достали с антресолей перед отпуском.','Его спрятали в чемодан и забыли.','Какой тайник оказался слишком хорош?'],
+['📸 ⏱️ 🏃','Кто на общем фото каждый год куда-то бежит?','До щелчка оставалось десять секунд.','Тот, кто включил таймер и не успел добежать до остальных.','Какой снимок у вас смешнее постановочного?']
+];
+const prompt='Преврати каждую историю в ребус для близких. Если историй нет, спроси меня о трёх смешных случаях по очереди.\n\nДай по одной строке без нумерации и заголовков. Формат такой.\n\nТри эмодзи | Вопрос | Подсказка | Разгадка\n\nСохрани разделители. Оставь в подсказке одну деталь. Спрячь ответ до разгадки. Пиши кратко, без имён и выдумок. Если чего-то не хватает, уточни.';
+const example='В полночь мы вышли на балкон смотреть салют и случайно заперли себя снаружи. Дедушка открыл нам, когда мы постучали в окно.';
+const $root=$('#app'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let current=deck,round=0,stage=0,stories='',lines='';
+const badge='<header><span>AI да Котик</span><span>Константин Котик</span></header>';
+function star(x,y,r,c='#ffda84'){return '<path transform="translate('+x+' '+y+') scale('+r+')" fill="'+c+'" d="M0 -1 Q.08 -.09 1 0 Q.08 .09 0 1 Q-.08 .09 -1 0 Q-.08 -.09 0 -1Z"/>'}
+const pine='<svg class="art" viewBox="0 0 190 287" aria-hidden="true"><path d="M99 242v26" stroke="#be8552" stroke-width="15"/><path d="M95 42L37 135L61 131L20 194L48 186L4 251Q96 232 180 251L142 184L170 190L128 129L148 135Z" fill="#417e64"/><path d="M95 42L37 135L60 129L22 193L44 187L5 250L97 233Z" fill="#68a581"/><path d="M48 112Q90 145 141 120M33 175Q90 213 161 170M19 223Q91 257 171 223" stroke="#ffdc85" stroke-width="2" fill="none"/><path d="M95 3L103 24L124 24L107 37L113 57L95 45L77 57L83 37L66 24L88 24Z" fill="#ffda84"/>'+[[67,127,10],[109,131,7],[82,181,8],[133,182,10],[42,222,9],[96,236,10],[147,214,7],[102,86,7],[59,156,5]].map(([x,y,r],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+['#ef634d','#ffda84','#fff8dd'][i%3]+'"/><circle cx="'+(x-2)+'" cy="'+(y-2)+'" r="2" fill="#fff9e990"/>').join('')+[[23,41,9],[39,84,4],[166,65,8],[165,127,4],[172,15,5],[6,127,7],[68,211,6],[117,154,5],[132,67,4]].map(a=>star(...a)).join('')+'<path d="M91 266q25-19 53 0q-20 15-53 0" fill="#fff8dd" opacity=".45"/></svg>';
+const bulbs='<svg class="bunting" viewBox="0 0 450 86" aria-hidden="true"><path d="M-4 6Q225 80 454 6" fill="none" stroke="#386654" stroke-width="1.7"/>'+[24,80,138,196,254,312,370,426].map((x,i)=>{let y=6+148*x/450*(1-x/450);return '<g transform="translate('+x+' '+y+') rotate('+(225-x)/10+')"><path d="M0 -1v12" stroke="#164036" stroke-width="2"/><rect x="-4" y="8" width="8" height="6" rx="1" fill="#9e793e"/><circle cy="22" r="10" fill="'+['#be493f','#eeae47','#417f68'][i%3]+'"/><circle cx="-3" cy="19" r="2.3" fill="#fff6c8"/></g>'}).join('')+[star(109,60,7,'#c59439'),star(342,58,7,'#c59439'),star(226,23,8,'#c59439')].join('')+'</svg>';
+const btn=(action,txt,css='')=>'<button class="'+css+'" data-do="'+action+'">'+txt+'</button>';
+function page(body,num='',cls=''){return '<section class="sheet '+cls+'">'+badge+body+'<footer><span>Свои поймут</span><span>'+(num||btn('home','В начало','back'))+'</span></footer></section>'}
+function cover(pdf=false){return page('<div class="hero"><div class="tag">Новогодняя игра</div>'+pine+'<h1>Свои<em>поймут</em></h1><p>Три эмодзи. Одна история. Кто первый вспомнит?</p></div><ol class="how"><li>'+(pdf?'Прикройте подсказку ладонью. Покажите ребус и вопрос.':'Покажите ребус всем за столом и прочитайте вопрос.')+'</li><li>Дайте десять секунд на версии. Если все молчат, откройте подсказку.</li><li>Раскройте ответ. За смешную версию тоже давайте очко.</li></ol>'+(pdf?'<p class="mini">Пять ребусов на стр. 2–6, ответы на стр. 7. На стр. 8–9 вы сделаете свою игру с ИИ.</p>':'<div class="ctas">'+btn('demo','Играть пять раундов  →')+btn('make','Сделать игру про нас с ИИ','secondary')+'</div>'),pdf?'01 / 09':'5 раундов  ·  1 телефон','dark')}
+function card(c,i,pdf=false){
+ let [symbols,title,hint,answer,after]=c.map(esc),n=pdf?5:current.length;
+ let text='<div class="tag">Загадка '+(i+1)+' из '+n+'</div><div class="emoji">'+symbols+'</div><h2>'+title+'</h2>';
+ let box=(t,v)=>'<div class="answer"><div class="tag">'+t+'</div><p>'+v+'</p></div>';
+ let controls=pdf?'<div class="mark">Есть десять секунд</div>'+box('Подсказка для ведущего',hint):'<div aria-live="polite">'+(stage===1?box('Подсказка',hint):stage===2?box('Разгадка',answer+(after?'</p><p><em>'+after+'</em>':'')):'<p class="mark">Есть десять секунд</p>')+'</div><div class="next"><div class="ctas">'+(stage===2?btn('next',i+1===n?'Завершить игру  →':'Следующий ребус  →'):btn('answer','Показать ответ')+(stage===0?btn('hint','Дать подсказку','secondary'):''))+'</div></div>';
+ return page(bulbs+text+controls,pdf?'0'+(i+2)+' / 09':'','card')
+}
+function answers(){return page('<div class="inside tag">Только для ведущего</div><h2>А было вот как</h2>'+deck.map((c,i)=>'<div class="ans"><i>0'+(i+1)+'</i><div><p>'+c[3]+'</p><small>'+c[4]+'</small></div></div>').join(''),'07 / 09')}
+function make(pdf=false){return page('<div class="inside tag">Ваша очередь</div><h2>А помните, как мы…</h2><p>Скопируйте запрос в чат с ИИ. Допишите три забавных случая, по одному на строку.</p><div id="base" class="prompt">'+prompt+'</div>'+(pdf?'<p class="mini">Не вставляйте переписку, имена и личные данные. На следующей странице есть пример.</p>':'<label for="stories">Ваши истории</label><textarea id="stories" maxlength="3000" placeholder="Каждая с новой строки. Имена и личные детали можно убрать.">'+esc(stories)+'</textarea><div class="ctas">'+btn('copy','Скопировать запрос и истории')+'</div><p id="result" class="msg" role="status"></p><p class="mini">В чат с ИИ попадёт только то, что вы сами туда вставите. Не пересылайте чужие переписки.</p><details><summary>Показать пример</summary><p>'+example+'</p><p>🎆 🔒 🪟 | Почему мы стучали в своё окно? | Салют смотрели с балкона. | Мы заперли себя снаружи, а дедушка открыл.</p></details><h2>Ребусы готовы?</h2><p>Вставьте строки из ответа ИИ ниже. Сначала проверьте факты и убедитесь, что последняя часть каждой строки содержит разгадку.</p><label for="lines">Ответ ИИ</label><textarea id="lines" maxlength="7000" placeholder="Три эмодзи | Вопрос | Подсказка | Разгадка">'+esc(lines)+'</textarea><div class="ctas">'+btn('play','Сыграть со своими историями  →')+'</div><p class="msg" role="alert" id="warn"></p><p class="mini">Истории останутся в этой вкладке до перезагрузки.</p>'),pdf?'08 / 09':'')}
+function sample(){return page('<div class="inside tag">От истории до ребуса</div><h2>Салют с балкона</h2><p>'+example+'</p><div class="emoji">🎆 🔒 🪟</div><h3>Почему мы стучали в своё окно?</h3><p>Подсказка. Салют смотрели с балкона.</p><p>Мы заперли себя снаружи, а дедушка открыл.</p><div class="help">Покажите только эмодзи и вопрос. Слишком легко? Попросите ИИ заменить самый очевидный значок.</div><p><b>Бонусный раунд.</b> Загадайте момент, который хочется вспомнить через год.</p>','09 / 09','dark')}
+function show(html){$root.innerHTML=html;window.scrollTo(0,0)}
+function showCard(){show(card(current[round],round))}
+function start(set){current=set;round=0;stage=0;showCard();metric('svoi_start')}
+function remember(){if($('#stories')){stories=$('#stories').value;lines=$('#lines').value}}
+const acts={home:()=>show(cover()),demo:()=>{custom=false;start(deck)},make:()=>{show(make());metric('svoi_make')},hint:()=>{stage=1;showCard();metric('svoi_hint')},answer:()=>{stage=2;showCard();if(!round)metric('svoi_first_answer');if(round+1===current.length)metric('svoi_complete')},next:()=>{if(++round<current.length){stage=0;showCard()}else show(page(bulbs+'<div class="tag">Финал</div><h2>А кто помнит ещё одну?</h2><p>Передайте телефон дальше. Пусть каждый загадает по одному моменту, который захочется вспомнить и через год.</p><div class="ctas">'+btn('make','Сделать игру про нас с ИИ')+btn('repeat','Ещё раз','secondary')+'</div>'))},repeat:()=>start(current),
+copy:async()=>{const value=prompt+(stories.trim()?'\n\n'+stories.trim():'');let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{}if(!ok){const area=document.createElement('textarea');area.readOnly=true;area.value=value;$('#result').after(area);area.select();try{ok=document.execCommand('copy')}catch{}if(ok)area.remove()}if(ok)metric('svoi_copy');$('#result').textContent=ok?'Скопировано. Вставьте текст в свой чат с ИИ.':'Выделите и скопируйте текст из поля ниже.'},
+play:()=>{const rows=lines.trim().split(/\r?\n/).filter(l=>l.trim()).map(l=>l.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(s=>s.trim()));if(!rows.length||rows.some(c=>c.length!==4||c.some(s=>!s)||c[0].length>50)){$('#warn').textContent='Нужны четыре части через | в каждой строке. Уберите заголовок, пустые поля и пояснения. Выше есть пример.';return}custom=true;start(rows);metric('svoi_custom')}};
+$root.addEventListener('click',e=>{const el=e.target.closest('button[data-do]');if(!el)return;remember();acts[el.dataset.do]()});
+function printDeck(){show(cover(true)+deck.map((c,i)=>card(c,i,true)).join('')+answers()+make(true)+sample())}
+function fromReel(){
+  const first=[...deck[1]];
+  first[1]='Куда делся нос снеговика?';
+  first[3]='Последняя морковка ушла в оливье.';
+  start([first,deck[0],...deck.slice(2)]);
+}
+readConsent();
+metric('svoi_open');
+if(location.hash==='#reel')fromReel();else show(cover());
+</script>
+</html>
