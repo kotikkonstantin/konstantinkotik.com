@@ -12,14 +12,48 @@
 <meta property="og:description" content="От первого запроса до своего агента за 8 личных встреч. Посмотрите разбор на примере своей профессии.">
 <meta property="og:image" content="https://konstantinkotik.com/course/cover.jpg">
 <link rel="preload" href="Manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="course.css">
-<script src="settings.js?v=2"></script><script defer src="course.js?v=2"></script>
+<link rel="stylesheet" href="course.css?v=3">
+<script src="settings.js?v=2"></script><script defer src="course.js?v=3"></script>
 </head>
 <body>
 <header class="shell nav"><a class="brand" href="https://konstantinkotik.com/">KONSTANTIN KOTIK</a>
 <nav aria-label="Разделы курса"><a href="#projects">Проекты</a><a href="#program">Программа</a><a href="#author">Автор</a><a href="#prices">Стоимость</a><a href="#faq">Вопросы</a></nav>
 <a class="button small" href="#join" data-path="first" data-place="nav">Записаться <span>↗</span></a></header>
 <main>
+<template id="excelLesson">
+<div class="excel-intro">
+  <div class="tag"><i></i>Один на один онлайн <b>·</b> 75 минут</div>
+  <h1>Как проверить отчёт <span>в Excel с помощью ИИ</span></h1>
+  <p>Сверим расчёты в таблице и подготовим короткую записку директору. У вас останутся запрос для ИИ и пример проверки цифр для следующего отчёта.</p>
+  <a href="#author" class="excel-tutor"><img src="kotik.jpg" width="52" height="52" alt=""><span><strong>Константин Котик</strong>Основатель LeoGPT</span></a>
+</div>
+<section class="excel-task" aria-labelledby="excelQuestion">
+  <div class="excel-bar">
+    <svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M2 7h16M2 12.5h16M8 7v11"/></svg>
+    <strong>Доставки.xlsx</strong><span>Учебный пример</span>
+  </div>
+  <div class="excel-body">
+    <h2 id="excelQuestion">В какой день доля опозданий выше?</h2>
+    <table aria-label="Доставки за два дня">
+      <thead><tr><th scope="col">День</th><th scope="col">Всего</th><th scope="col">Опоздали</th><th scope="col">Доля</th></tr></thead>
+      <tbody><tr><th scope="row">Четверг</th><td>20</td><td>3</td><td>?</td></tr>
+      <tr><th scope="row">Пятница</th><td>50</td><td>6</td><td>?</td></tr></tbody>
+    </table>
+    <div class="excel-choices" role="group" aria-labelledby="excelQuestion">
+      <button type="button" data-excel-answer="thu" aria-pressed="false">В четверг</button>
+      <button type="button" data-excel-answer="fri" aria-pressed="false">В пятницу</button>
+    </div>
+    <p id="excelResult" aria-live="polite"></p>
+    <details id="excelPrompt" hidden><summary>Показать запрос для ИИ</summary>
+      <p>В четверг опоздали 3 доставки из 20, в пятницу 6 из 50. Посчитай долю опозданий за каждый день. Покажи формулы. Напиши директору два предложения о том, в какой день выше риск опоздания и в какой опоздало больше заказов. Не придумывай причины.</p>
+    </details>
+  </div>
+</section>
+<div class="excel-action">
+  <a class="button" href="#join" data-path="first" data-place="excel">Первое занятие · 15 000 ₽ <span>↗</span></a>
+  <p class="note">Заявка без предоплаты. Отвечу в течение одного рабочего дня.</p>
+</div>
+</template>
 <section class="shell hero">
 <div class="intro">
 <div class="tag"><i></i>Индивидуальный курс <b>·</b> Онлайн</div>

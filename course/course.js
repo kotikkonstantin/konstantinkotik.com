@@ -14,6 +14,16 @@ try{
  if(old)ref={first:old.first,last:tags==='|||'?old.last:tags};
  sessionStorage.setItem('course01',JSON.stringify(ref));
 }catch{}
+const searchTag='yandex_direct|cpc|ai_search_01|';
+function viewPlace(){
+ if(![searchTag+'excel_01',searchTag+'documents_01'].includes(ref.last))return '';
+ const type=performance.getEntriesByType?.('navigation')[0]?.type;
+ if(type==='reload')return 'ad_reload';
+ if(type==='back_forward')return 'ad_history';
+ if(tags==='|||')return 'ad_saved';
+ // Never include a click identifier in events or in tab storage.
+ return params.get('yclid')?.trim()?'ad_marked':'ad_plain';
+}
 async function post(action,body={}){
  if(!api)throw new Error('Оформление временно недоступно.');
  const r=await fetch(api,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(16000):undefined,method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',cache:'no-store',keepalive:action==='event',body:JSON.stringify({action,...body})});
@@ -84,9 +94,39 @@ function selectRole(role){
  });F.role.value=role;
 }
 all('[data-role]').forEach(b=>b.onclick=()=>{selectRole(b.dataset.role);track('role',b.dataset.role)});
-if(['marketing','manager','support'].includes(params.get('role')))selectRole(params.get('role'));
+const role=params.get('role');
+if(['marketing','manager','support'].includes(role))selectRole(role);
+if(inquiry && !special && tags===searchTag+'excel_01' && (!role||role==='manager')){
+ // The original Excel ad links directly to #projects. Keep that link working
+ // while giving the navigation its own anchor for the three course projects.
+ $('#projects').id='examples';
+ $('nav a[href="#projects"]').href='#examples';
+ $('header').id='projects';
+ const hero=$('.hero');
+ hero.className='shell excel-lesson';
+ hero.replaceChildren($('#excelLesson').content.cloneNode(true));
+ document.title='Как проверить отчёт в Excel с помощью ИИ · Константин Котик';
+ selectRole('manager');
+ const options=all('[data-excel-answer]');
+ const prompt=$('#excelPrompt');
+ let answered=false;
+ options.forEach(btn=>btn.onclick=()=>{
+  const right=btn.dataset.excelAnswer==='thu';
+  options.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  all('.excel-task tbody tr').forEach(row=>{
+   const [,total,late,share]=row.cells;
+   share.textContent=Math.round(100*Number(late.textContent)/Number(total.textContent))+'%';
+  });
+  $('#excelResult').textContent=(right?'Верно. ':'В пятницу опозданий больше, но доля ниже. ')+
+   'В четверг 3 из 20 — это 15%, в пятницу 6 из 50 — 12%.';
+  prompt.hidden=false;
+  if(!answered)track('quiz',right?'excel_right':'excel_retry');
+  answered=true;
+ });
+}
 all('[data-path]').forEach(a=>a.onclick=()=>{
  if(!upgrade)F.plan.value=a.dataset.path;nonce='';
+ if(a.dataset.place==='excel')selectRole('manager');
  if(a.closest('.project'))F.role.value=a.closest('.project').id;
  reset();track('cta',a.dataset.place);
 });
@@ -161,7 +201,7 @@ form.onsubmit=async e=>{
  }catch(err){msg.textContent=/[а-я]/i.test(err.message)?err.message:'Ответ не получен. Проверьте соединение и повторите попытку.'}
  finally{busy=false;submit.disabled=false}
 };
-if(!special){track('view');configure();return}
+if(!special){track('view',viewPlace());configure();return}
 const [,kind,token]=special;
 if(kind==='rest'&&inquiry){show('Согласуем продолжение по почте','Напишите на kotikkonstantin@yandex.ru с адреса первого заказа. Онлайн-оплата пока закрыта.');return}
 if(kind==='rest'){configure();$('#join').scrollIntoView();return}
